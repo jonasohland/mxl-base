@@ -50,8 +50,8 @@ RUN mkdir -p /opt/aws-efa-debs-dev
 
 RUN [ "$ENABLE_FABRICS_EFA" = 0 ] || (\
 	apt-get update && \
-	curl -LO https://efa-installer.amazonaws.com/aws-efa-installer-1.47.0.tar.gz && \
-	tar xf aws-efa-installer-1.47.0.tar.gz && \
+	curl -LO https://efa-installer.amazonaws.com/aws-efa-installer-1.48.0.tar.gz && \
+	tar xf aws-efa-installer-1.48.0.tar.gz && \
 	cd aws-efa-installer && \
 	cp -v $(ls DEBS/DEBIAN13/x86_64/libfabric*.deb | grep -v dev_) /opt/aws-efa-debs/ && \
 	cp -v $(ls DEBS/DEBIAN13/x86_64/libfabric*.deb | grep dev_) /opt/aws-efa-debs-dev/ && \
@@ -123,4 +123,3 @@ RUN [ "$ENABLE_FABRICS" = 0 ] || (\
 USER mxl:mxl
 WORKDIR /home/mxl
 ENTRYPOINT ["/bin/bash"]
-

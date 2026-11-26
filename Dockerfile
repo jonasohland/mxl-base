@@ -64,6 +64,7 @@ RUN [ "$ENABLE_FABRICS_EFA" = 0 ] || (\
 
 USER mxl
 WORKDIR /home/mxl
+ENV VCPKG_ROOT=/home/mxl/vcpkg
 
 RUN git clone https://github.com/microsoft/vcpkg.git "${HOME}/vcpkg" \
     && cd "${HOME}/vcpkg" \
